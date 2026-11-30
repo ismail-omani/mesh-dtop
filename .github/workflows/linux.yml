@@ -102,20 +102,3 @@ jobs:
           echo "не удалось приложить пакеты к релизу" >&2
           exit 1
 
-      - name: Пререлиз сборки ветки main
-        # Скользящий пререлиз: единственный канал обновлений клиента (main).
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -eu
-          DEB="$(ls linux/build/compose/binaries/main/deb/*.deb | head -n 1)"
-          IMAGE="$(ls dist/mesh-dtop-*.AppImage | head -n 1)"
-          if ! gh release view main-nightly >/dev/null 2>&1; then
-            gh release create main-nightly \
-              --title "MESHFOSS · сборка ветки main" \
-              --notes "Автоматическая сборка ветки main." \
-              --prerelease --target main --latest=false
-          fi
-          gh release upload main-nightly "$DEB" "$IMAGE" --clobber
-          gh release edit main-nightly --notes "Сборка ветки main, коммит ${GITHUB_SHA}."

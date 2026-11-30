@@ -35,7 +35,7 @@ chmod +x mesh-dtop-1.0.0-x86_64.AppImage
 ./mesh-dtop-1.0.0-x86_64.AppImage --appimage-extract-and-run
 ```
 
-Скачать: [main](https://github.com/ismail-omani/mesh-dtop/releases/tag/main-nightly).
+Скачать: [main](https://github.com/ismail-omani/mesh-dtop/releases/latest).
 
 Из исходников (нужен JDK 17):
 
@@ -73,9 +73,8 @@ desktop/, src/  старый Electron-клиент, не развивается
 ## Обновления
 
 Настройки → Обновления: канал **main**. Клиент берёт самый свежий релиз с
-`target_commitish=main` (`main-nightly` и релизы по тегам) и открывает страницу
-загрузки. При каждом push в `main` CI собирает AppImage и deb и обновляет
-`main-nightly`.
+`target_commitish=main` и открывает страницу загрузки. По тегам `v*` CI собирает
+AppImage и deb и прикладывает их к релизу.
 
 ## Данные и приватность
 

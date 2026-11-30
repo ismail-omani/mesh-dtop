@@ -37,9 +37,6 @@ object ReleaseFeed {
     const val CHANNEL_BRANCH = "branch"
     const val BRANCH = "main"
 
-    /** Скользящий prerelease из main — не предлагается авто-проверкой. */
-    const val NIGHTLY_TAG = "main-nightly"
-
     private val api: ReleaseApiService by lazy {
         Retrofit.Builder()
             .baseUrl("https://api.github.com/")
@@ -100,15 +97,14 @@ object ReleaseFeed {
         runCatching {
             val list = kotlinx.coroutines.runBlocking { api.releases() }
             if (channel == CHANNEL_BRANCH) {
-                // Для ветки сравнение semver не работает: тег может быть
-                // скользящим (main-nightly), поэтому отдаём свежую сборку.
+                // Для ветки отдаём самый свежий релиз с target_commitish=main
+                // (стабильные теги v*), а не semver-номер установленной версии.
                 return@runCatching latestBranch(list)
             }
             list.asSequence()
                 .filter { !it.draft }
                 .filter { it.tagName?.isNotBlank() == true }
                 .filter { channel == CHANNEL_PRERELEASES || !it.prerelease }
-                .filter { it.tagName != NIGHTLY_TAG || channel == CHANNEL_PRERELEASES }
                 .filter { !isBranchBuild(it) }
                 .filter { compare(it.tagName!!, installed) > 0 }
                 .maxWithOrNull { a, b -> compare(a.tagName!!, b.tagName!!) }
