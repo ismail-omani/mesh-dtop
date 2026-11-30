@@ -240,7 +240,6 @@ fun MainShell(
         "ranking" to Words.Ranking.text,
         "attendance" to Words.Attendance.text,
         "food" to "Питание",
-        "moskvenok" to "Москвёнок",
         "profile" to Words.Profile.text,
         "settings" to Words.Settings.text,
     )
@@ -287,7 +286,6 @@ fun MainShell(
                 "ranking" -> RankingScreen(client, store.personId)
                 "attendance" -> AttendanceScreen(client, store.studentId, store.personId)
                 "food" -> FoodScreen(client, store.personId)
-                "moskvenok" -> MoskvenokScreen(store)
                 "profile" -> ProfileScreen(profile, store)
                 else -> SettingsScreen(
                     store = store,

@@ -259,13 +259,13 @@ fun AttendanceScreen(client: MeshClient, studentId: String?, personId: String?) 
 @Composable
 fun FoodScreen(client: MeshClient, personId: String?) {
     var balance by remember { mutableStateOf<List<JSONObject>>(emptyList()) }
-    var days by remember { mutableStateOf<List<JSONObject>>(emptyList()) }
+    var orders by remember { mutableStateOf<List<JSONObject>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
     var reload by remember { mutableIntStateOf(0) }
     var weekOffset by remember { mutableIntStateOf(0) }
 
-    val from = MeshCore.addDays(MeshCore.today(), weekOffset * 7)
+    val from = MeshCore.addDays(MeshCore.today(), weekOffset * 7 - 6)
     val to = MeshCore.addDays(from, 6)
 
     LaunchedEffect(from, reload) {
@@ -273,18 +273,14 @@ fun FoodScreen(client: MeshClient, personId: String?) {
         error = null
         try {
             val loaded = withContext(Dispatchers.IO) {
-                // getFoodBalance/getFoodMenu уже нормализуют ответ: второй проход
-                // normalizeFoodMenu по полю complexes давал пустые дни.
                 val b = runCatching { client.getFoodBalance(personId).objects() }
                     .getOrDefault(emptyList())
-                val m = runCatching { client.getFoodMenu(personId, from, to).objects() }
+                val o = runCatching { client.getFoodOrders(personId, from, to).objects() }
                     .getOrDefault(emptyList())
-                b to m
+                b to o
             }
             balance = loaded.first
-            days = loaded.second.filter {
-                (it.optJSONArray("complexes")?.length() ?: 0) > 0
-            }
+            orders = loaded.second.sortedByDescending { it.str("createdAt") }
         } catch (e: Exception) {
             error = e.message ?: "Не удалось загрузить питание"
         } finally {
@@ -308,7 +304,7 @@ fun FoodScreen(client: MeshClient, personId: String?) {
         }
 
         when {
-            loading -> LoadingBox("Загружаю меню…")
+            loading -> LoadingBox("Загружаю историю оплат…")
             error != null -> ErrorBox(error!!) { reload++ }
             else -> LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (balance.isNotEmpty()) {
@@ -323,38 +319,79 @@ fun FoodScreen(client: MeshClient, personId: String?) {
                         }
                     }
                 }
-                if (days.isEmpty()) {
-                    item { EmptyState("На этой неделе меню нет") }
+                if (orders.isEmpty()) {
+                    item { EmptyState("Оплат за эту неделю нет") }
                 }
-                days.forEach { day ->
-                    item {
+                // История оплат: дата, состав заказа, сумма и статус.
+                val byDay = orders.groupBy { orderDay(it) }.toList()
+                byDay.forEach { (day, dayOrders) ->
+                    item(key = "orders-$day") {
                         Text(
-                            weekdayDate(day.str("date")),
+                            weekdayDate(day),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(top = 6.dp),
                         )
                     }
-                    val complexes = day.optJSONArray("complexes")?.objects().orEmpty()
-                    items(complexes) { complex ->
-                        Panel(complex.optText("name")) {
-                            Text(
-                                listOf(complex.str("kindLabel"), complex.str("priceLabel"))
-                                    .filter { it.isNotBlank() }
-                                    .joinToString(" · "),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            MeshCore.foodDishesByCalories(complex.optJSONArray("dishes") ?: org.json.JSONArray())
-                                .objects()
-                                .forEach { dish ->
-                                    Text("• ${dish.optText("name")} ${dish.str("weight")}".trim())
+                    items(dayOrders) { order ->
+                        Panel {
+                            Row(
+                                Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(
+                                        orderItemsText(order),
+                                        style = MaterialTheme.typography.titleSmall,
+                                    )
+                                    val created = order.str("createdAt")
+                                    if (created.isNotBlank()) {
+                                        Text(
+                                            created.substringAfter('T').take(5),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
                                 }
+                                Column(horizontalAlignment = Alignment.End) {
+                                    Text(
+                                        MeshCore.formatMoney(order.optLong("totalPrice", order.optLong("price", 0L))),
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                    Text(
+                                        if (order.str("cancelReason").isNotBlank()) "Отменён" else "Оплачен",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = if (order.str("cancelReason").isNotBlank()) {
+                                            MaterialTheme.colorScheme.error
+                                        } else {
+                                            MaterialTheme.colorScheme.onSurfaceVariant
+                                        },
+                                    )
+                                }
+                            }
                         }
                     }
                 }
             }
         }
     }
+}
+
+private fun orderDay(order: JSONObject): String {
+    val onDate = order.str("onDate")
+    if (onDate.isNotBlank()) return onDate.take(10)
+    val created = order.str("createdAt")
+    return if (created.isNotBlank()) created.take(10) else ""
+}
+
+private fun orderItemsText(order: JSONObject): String {
+    val items = order.optJSONArray("items")?.objects().orEmpty()
+    val names = items.mapNotNull { item ->
+        item.optJSONObject("dish")?.optString("name")?.takeIf { it.isNotBlank() }
+            ?: item.optJSONObject("complex")?.optString("name")?.takeIf { it.isNotBlank() }
+    }
+    return names.joinToString(", ").ifBlank { "Заказ" }
 }
 
 @Composable
