@@ -35,7 +35,7 @@ chmod +x mesh-dtop-1.0.0-x86_64.AppImage
 ./mesh-dtop-1.0.0-x86_64.AppImage --appimage-extract-and-run
 ```
 
-Скачать: [релиз main-nightly](https://github.com/ismail-omani/mesh-dtop/releases/tag/main-nightly).
+Скачать: [main](https://github.com/ismail-omani/mesh-dtop/releases/tag/main-nightly).
 
 Из исходников (нужен JDK 17):
 
