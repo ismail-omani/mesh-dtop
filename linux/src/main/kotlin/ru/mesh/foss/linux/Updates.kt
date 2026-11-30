@@ -32,7 +32,7 @@ import ru.mesh.foss.data.update.ReleaseFeed
  */
 @Composable
 fun UpdatePanel() {
-    var channel by remember { mutableStateOf(LinuxSettings.updateChannel()) }
+    val channel = ReleaseFeed.CHANNEL_BRANCH
     var checking by remember { mutableStateOf(false) }
     var checked by remember { mutableStateOf(false) }
     var release by remember { mutableStateOf<GitHubRelease?>(null) }
@@ -58,27 +58,8 @@ fun UpdatePanel() {
 
     Panel("Обновления") {
         LabeledValue("Версия", MESHFOSS_VERSION)
-        Text("Канал", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Chip("Стабильные", selected = channel == ReleaseFeed.CHANNEL_RELEASES) {
-                channel = ReleaseFeed.CHANNEL_RELEASES
-                LinuxSettings.setUpdateChannel(channel)
-                checked = false
-                release = null
-            }
-            Chip("Пререлизы", selected = channel == ReleaseFeed.CHANNEL_PRERELEASES) {
-                channel = ReleaseFeed.CHANNEL_PRERELEASES
-                LinuxSettings.setUpdateChannel(channel)
-                checked = false
-                release = null
-            }
-            Chip("Ветка linux", selected = channel == ReleaseFeed.CHANNEL_BRANCH) {
-                channel = ReleaseFeed.CHANNEL_BRANCH
-                LinuxSettings.setUpdateChannel(channel)
-                checked = false
-                release = null
-            }
-        }
+        // Единственный канал обновлений: сборки ветки main репозитория mesh-dtop.
+        LabeledValue("Канал", "main · ismail-omani/mesh-dtop")
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,

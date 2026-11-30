@@ -64,7 +64,7 @@ Android-сборки по-прежнему только в GitHub Actions.
 
 CI: `.github/workflows/linux.yml` — тесты `:shared`, дистрибутив, deb и AppImage.
 По тегу `v*` deb и AppImage прикладываются к тому же релизу, что и APK.
-По push в `linux` обновляется пререлиз `linux-nightly` с этими же пакетами.
+По push в `main` обновляется пререлиз `main-nightly` с этими же пакетами.
 
 ## AppImage
 
@@ -152,12 +152,9 @@ AppImage монтируется read-only, поэтому `AppRun` склады�
 ## Обновления
 
 Проверка идёт через GitHub Releases (`ReleaseFeed`, Retrofit + Gson).
-Каналы:
-
-- «Стабильные» — релизы `v*`;
-- «Пререлизы» — включая скользящий `nightly`;
-- «Ветка linux» — сборки этой ветки: пререлиз `linux-nightly`
-  (`target_commitish=linux`), выбирается самый свежий по дате публикации.
+Канал один — **main** репозитория `ismail-omani/mesh-dtop`: берётся самый
+свежий релиз с `target_commitish=main` (скользящий пререлиз `main-nightly`
+и релизы по тегам).
 
 Клиент не устанавливает пакеты сам — открывает страницу релиза со ссылками
 на AppImage и deb.

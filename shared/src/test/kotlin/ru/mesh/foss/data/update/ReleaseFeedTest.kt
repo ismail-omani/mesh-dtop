@@ -42,17 +42,17 @@ class ReleaseFeedTest {
 
     @Test
     fun `branch builds are recognised by target and tag`() {
-        assertTrue(ReleaseFeed.isBranchBuild(GitHubRelease(tagName = "linux-nightly", targetCommitish = "linux")))
-        assertTrue(ReleaseFeed.isBranchBuild(GitHubRelease(tagName = "v9.9.9", targetCommitish = "linux")))
-        assertTrue(ReleaseFeed.isBranchBuild(GitHubRelease(tagName = "linux-v2.6.0", targetCommitish = "main")))
-        assertTrue(!ReleaseFeed.isBranchBuild(GitHubRelease(tagName = "v2.6.0", targetCommitish = "main")))
+        assertTrue(ReleaseFeed.isBranchBuild(GitHubRelease(tagName = "main-nightly", targetCommitish = "main")))
+        assertTrue(ReleaseFeed.isBranchBuild(GitHubRelease(tagName = "v9.9.9", targetCommitish = "main")))
+        assertTrue(ReleaseFeed.isBranchBuild(GitHubRelease(tagName = "main-v2.6.0", targetCommitish = "dev")))
+        assertTrue(!ReleaseFeed.isBranchBuild(GitHubRelease(tagName = "v2.6.0", targetCommitish = "dev")))
     }
 
     @Test
     fun `latest branch build wins by publication date`() {
-        val older = GitHubRelease(tagName = "linux-nightly", targetCommitish = "linux", publishedAt = "2026-11-01T10:00:00Z")
-        val newer = GitHubRelease(tagName = "linux-nightly", targetCommitish = "linux", publishedAt = "2026-11-29T10:00:00Z")
-        val stable = GitHubRelease(tagName = "v2.6.0", targetCommitish = "main", publishedAt = "2026-11-30T10:00:00Z")
+        val older = GitHubRelease(tagName = "main-nightly", targetCommitish = "main", publishedAt = "2026-11-01T10:00:00Z")
+        val newer = GitHubRelease(tagName = "main-nightly", targetCommitish = "main", publishedAt = "2026-11-29T10:00:00Z")
+        val stable = GitHubRelease(tagName = "v2.6.0", targetCommitish = "dev", publishedAt = "2026-11-30T10:00:00Z")
         assertEquals(newer, ReleaseFeed.latestBranch(listOf(older, stable, newer)))
         assertEquals(null, ReleaseFeed.latestBranch(listOf(stable)))
     }

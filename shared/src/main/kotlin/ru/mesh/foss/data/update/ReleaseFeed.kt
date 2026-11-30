@@ -18,7 +18,7 @@ data class GitHubRelease(
 )
 
 interface ReleaseApiService {
-    @GET("repos/mesh-ranker/app/releases?per_page=30")
+    @GET("repos/ismail-omani/mesh-dtop/releases?per_page=30")
     suspend fun releases(): List<GitHubRelease>
 }
 
@@ -33,12 +33,12 @@ object ReleaseFeed {
     const val CHANNEL_RELEASES = "releases"
     const val CHANNEL_PRERELEASES = "prereleases"
 
-    /** Канал сборок конкретной ветки (по умолчанию — `linux`). */
+    /** Канал сборок конкретной ветки (в этом репозитории — только `main`). */
     const val CHANNEL_BRANCH = "branch"
-    const val BRANCH = "linux"
+    const val BRANCH = "main"
 
     /** Скользящий prerelease из main — не предлагается авто-проверкой. */
-    const val NIGHTLY_TAG = "nightly"
+    const val NIGHTLY_TAG = "main-nightly"
 
     private val api: ReleaseApiService by lazy {
         Retrofit.Builder()
@@ -101,7 +101,7 @@ object ReleaseFeed {
             val list = kotlinx.coroutines.runBlocking { api.releases() }
             if (channel == CHANNEL_BRANCH) {
                 // Для ветки сравнение semver не работает: тег может быть
-                // скользящим (linux-nightly), поэтому отдаём свежую сборку.
+                // скользящим (main-nightly), поэтому отдаём свежую сборку.
                 return@runCatching latestBranch(list)
             }
             list.asSequence()

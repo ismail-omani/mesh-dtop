@@ -343,10 +343,10 @@ object LinuxSettings {
     fun setAccent(id: String) = update { it.put("accent", id) }
 
     fun updateChannel(): String = runCatching {
-        if (!Files.exists(LinuxPaths.settingsFile)) return@runCatching ReleaseFeed.CHANNEL_RELEASES
+        if (!Files.exists(LinuxPaths.settingsFile)) return@runCatching ReleaseFeed.CHANNEL_BRANCH
         JSONObject(Files.readString(LinuxPaths.settingsFile))
-            .optString("updateChannel", ReleaseFeed.CHANNEL_RELEASES)
-    }.getOrDefault(ReleaseFeed.CHANNEL_RELEASES)
+            .optString("updateChannel", ReleaseFeed.CHANNEL_BRANCH)
+    }.getOrDefault(ReleaseFeed.CHANNEL_BRANCH)
 
     fun setUpdateChannel(channel: String) = update { it.put("updateChannel", channel) }
 
