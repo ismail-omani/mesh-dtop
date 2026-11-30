@@ -244,10 +244,10 @@ fun MainShell(
         "settings" to Words.Settings.text,
     )
 
-    // Отладочная навигация для скриншотов: MESHFOSS_TAB=marks.
+    // Отладочная навигация для скриншотов: MESH_DTOP_TAB=marks.
     var tab by remember {
         mutableStateOf(
-            System.getenv("MESHFOSS_TAB")?.takeIf { key -> items.any { it.first == key } } ?: "schedule"
+            System.getenv("MESH_DTOP_TAB")?.takeIf { key -> items.any { it.first == key } } ?: "schedule"
         )
     }
 
@@ -256,7 +256,7 @@ fun MainShell(
             Modifier.width(230.dp).fillMaxHeight().padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Text(store.studentName ?: "MESHFOSS", style = MaterialTheme.typography.titleLarge)
+            Text(store.studentName ?: "mesh-dtop", style = MaterialTheme.typography.titleLarge)
             Text(
                 store.parentName ?: if (preview) "Предпросмотр" else "",
                 style = MaterialTheme.typography.bodySmall,
@@ -268,7 +268,7 @@ fun MainShell(
             }
             Spacer(Modifier.weight(1f))
             Text(
-                "MESHFOSS $MESHFOSS_VERSION · Linux",
+                "mesh-dtop $MESHFOSS_VERSION · Linux",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

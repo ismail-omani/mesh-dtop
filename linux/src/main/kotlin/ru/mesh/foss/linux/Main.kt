@@ -31,7 +31,7 @@ fun main() {
 
         Window(
             onCloseRequest = ::exitApplication,
-            title = "MESHFOSS",
+            title = "mesh-dtop",
             state = windowState,
             icon = icon,
         ) {
@@ -57,13 +57,13 @@ fun main() {
         if (java.awt.SystemTray.isSupported()) {
             Tray(
                 icon = icon,
-                tooltip = "MESHFOSS",
+                tooltip = "mesh-dtop",
                 onAction = {
                     windowState.isMinimized = false
                     appWindow?.toFront()
                 },
                 menu = {
-                    Item("Открыть MESHFOSS") {
+                    Item("Открыть mesh-dtop") {
                         windowState.isMinimized = false
                         appWindow?.toFront()
                     }

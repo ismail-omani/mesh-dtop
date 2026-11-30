@@ -78,7 +78,7 @@ jobs:
           path: |
             linux/build/compose/binaries/main/deb/*.deb
             linux/build/compose/binaries/main/app/**
-            dist/MESHFOSS-*.AppImage
+            dist/mesh-dtop-*.AppImage
           if-no-files-found: error
 
       - name: Приложить пакеты к релизу по тегу
@@ -90,7 +90,7 @@ jobs:
         run: |
           set -eu
           DEB="$(ls linux/build/compose/binaries/main/deb/*.deb | head -n 1)"
-          IMAGE="$(ls dist/MESHFOSS-*.AppImage | head -n 1)"
+          IMAGE="$(ls dist/mesh-dtop-*.AppImage | head -n 1)"
           for attempt in $(seq 1 12); do
             if gh release upload "$GITHUB_REF_NAME" "$DEB" "$IMAGE" --clobber; then
               echo "deb и AppImage приложены к релизу $GITHUB_REF_NAME"
@@ -110,7 +110,7 @@ jobs:
         run: |
           set -eu
           DEB="$(ls linux/build/compose/binaries/main/deb/*.deb | head -n 1)"
-          IMAGE="$(ls dist/MESHFOSS-*.AppImage | head -n 1)"
+          IMAGE="$(ls dist/mesh-dtop-*.AppImage | head -n 1)"
           if ! gh release view main-nightly >/dev/null 2>&1; then
             gh release create main-nightly \
               --title "MESHFOSS · сборка ветки main" \

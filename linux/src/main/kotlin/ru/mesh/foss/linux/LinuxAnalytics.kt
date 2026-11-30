@@ -16,12 +16,13 @@ import java.io.File
  *
  * Правила те же, что на Android: анонимный UUID установки, install/update/active
  * и очищенные ошибки, не чаще 5 запросов в минуту. Ключ endpoint'а не хранится
- * в репозитории: он читается из `MESHFOSS_ANALYTICS_KEY` (или системного
+ * в репозитории: он читается из `MESH_DTOP_ANALYTICS_KEY` (или системного
  * свойства `meshfoss.analytics.key`). Без ключа отправка полностью отключена.
  */
 object LinuxAnalytics {
     private const val ENDPOINT = "https://analytics.4mes.dpdns.org/"
-    private const val KEY_ENV = "MESHFOSS_ANALYTICS_KEY"
+    private const val KEY_ENV = "MESH_DTOP_ANALYTICS_KEY"
+    private const val KEY_ENV_LEGACY = "MESHFOSS_ANALYTICS_KEY"
     private const val KEY_PROPERTY = "meshfoss.analytics.key"
 
     @Volatile
@@ -30,7 +31,7 @@ object LinuxAnalytics {
     fun init() {
         if (reporter != null) return
         LinuxPaths.ensureDirs()
-        val key = (System.getenv(KEY_ENV) ?: System.getProperty(KEY_PROPERTY) ?: "").trim()
+        val key = (System.getenv(KEY_ENV) ?: System.getenv(KEY_ENV_LEGACY) ?: System.getProperty(KEY_PROPERTY) ?: "").trim()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         val instance = AnalyticsReporter(
             identity = AnalyticsIdentity(File(LinuxPaths.dataDir.toFile(), "analytics_id")),

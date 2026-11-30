@@ -1,4 +1,4 @@
-# MESHFOSS для Linux
+# mesh-dtop для Linux
 
 Полноценный десктоп-клиент на Compose Multiplatform. Использует тот же общий
 код (`:shared`), что и Android-приложение: сеть, модели, парсинг ЦДЗ, аналитика.
@@ -41,7 +41,7 @@ Android-обёртки (`cdzNativeFromSession`, `SessionStore`) остаются
 ```
 
 Скрипт сам подставляет `ANDROID_HOME` (если SDK в `~/Android/Sdk`) и
-`MESHFOSS_HOME`, поэтому данные всегда попадают в папку приложения.
+`MESH_DTOP_HOME`, поэтому данные всегда попадают в папку приложения.
 
 Остальные команды:
 
@@ -70,7 +70,7 @@ CI: `.github/workflows/linux.yml` — тесты `:shared`, дистрибути
 
 ```bash
 ./appimage.sh
-./dist/MESHFOSS-2.7.2-x86_64.AppImage
+./dist/mesh-dtop-1.0.0-x86_64.AppImage
 ```
 
 Скрипт собирает дистрибутив с bundled JRE и упаковывает его в AppImage
@@ -78,7 +78,7 @@ CI: `.github/workflows/linux.yml` — тесты `:shared`, дистрибути
 
 AppImage монтируется read-only, поэтому `AppRun` складывает данные в
 `$XDG_DATA_HOME/meshfoss` (обычно `~/.local/share/meshfoss`), а не в папку
-проекта. Каталог можно переопределить через `MESHFOSS_HOME`.
+проекта. Каталог можно переопределить через `MESH_DTOP_HOME`.
 
 Если в системе нет FUSE — запуск с флагом `--appimage-extract-and-run`.
 
@@ -106,7 +106,7 @@ AppImage монтируется read-only, поэтому `AppRun` склады�
 
 Порядок выбора папки:
 
-1. `MESHFOSS_HOME` (env) или `-Dmeshfoss.home`;
+1. `MESH_DTOP_HOME` (env) или `-Dmesh-dtop.home`;
 2. корень проекта (папка с `settings.gradle.kts`) либо текущая папка;
 3. если папка недоступна для записи (deb в `/opt`) —
    `$XDG_DATA_HOME/meshfoss`.

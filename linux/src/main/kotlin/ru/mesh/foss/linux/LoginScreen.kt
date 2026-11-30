@@ -124,7 +124,7 @@ fun LoginScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(40.dp))
-        Text("MESHFOSS", style = MaterialTheme.typography.displaySmall)
+        Text("mesh-dtop", style = MaterialTheme.typography.displaySmall)
         Text(
             "Свободный клиент МЭШ для Linux",
             style = MaterialTheme.typography.bodyLarge,

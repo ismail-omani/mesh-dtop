@@ -15,7 +15,7 @@ import java.nio.file.attribute.PosixFilePermission
 import java.util.UUID
 
 /** Версия клиента. Дублируется в build.gradle.kts nativeDistributions. */
-const val MESHFOSS_VERSION = "2.7.2"
+const val MESHFOSS_VERSION = "1.0.0"
 
 /**
  * Пути Linux-клиента.
@@ -37,9 +37,9 @@ object LinuxPaths {
         }
     }
 
-    private val xdgData: Path = xdg("XDG_DATA_HOME", ".local/share").resolve("meshfoss")
-    private val xdgState: Path = xdg("XDG_STATE_HOME", ".local/state").resolve("meshfoss")
-    private val xdgConfig: Path = xdg("XDG_CONFIG_HOME", ".config").resolve("meshfoss")
+    private val xdgData: Path = xdg("XDG_DATA_HOME", ".local/share").resolve("mesh-dtop")
+    private val xdgState: Path = xdg("XDG_STATE_HOME", ".local/state").resolve("mesh-dtop")
+    private val xdgConfig: Path = xdg("XDG_CONFIG_HOME", ".config").resolve("mesh-dtop")
 
     private fun canWrite(dir: Path): Boolean = runCatching {
         Files.createDirectories(dir)
@@ -51,7 +51,7 @@ object LinuxPaths {
     /** Явный домен: env → системное свойство → корень проекта → рабочая папка. */
     private fun resolveHome(): Path {
         val explicit = System.getenv("MESHFOSS_HOME")?.takeIf { it.isNotBlank() }
-            ?: System.getProperty("meshfoss.home")?.takeIf { it.isNotBlank() }
+            ?: System.getProperty("mesh-dtop.home")?.takeIf { it.isNotBlank() }
         if (explicit != null) return Paths.get(explicit).toAbsolutePath().normalize()
 
         var dir: Path? = Paths.get(System.getProperty("user.dir")).toAbsolutePath().normalize()

@@ -22,9 +22,9 @@ fi
 
 TOOLS="$DIR/dist/tools"
 APPIMAGETOOL="${APPIMAGETOOL:-$TOOLS/appimagetool-x86_64.AppImage}"
-APPDIR="$DIR/dist/appdir/MESHFOSS.AppDir"
-OUT="$DIR/dist/MESHFOSS-$VERSION-x86_64.AppImage"
-SRC="$DIR/linux/build/compose/binaries/main/app/meshfoss"
+APPDIR="$DIR/dist/appdir/mesh-dtop.AppDir"
+OUT="$DIR/dist/mesh-dtop-$VERSION-x86_64.AppImage"
+SRC="$DIR/linux/build/compose/binaries/main/app/mesh-dtop"
 
 echo "==> Дистрибутив с JRE"
 "$DIR/gradlew" -p "$DIR" :linux:createDistributable --console=plain
@@ -33,26 +33,26 @@ echo "==> AppDir"
 rm -rf "$DIR/dist/appdir"
 mkdir -p "$APPDIR" "$TOOLS"
 cp -a "$SRC/bin" "$SRC/lib" "$APPDIR/"
-cp "$DIR/linux/src/main/resources/icon.png" "$APPDIR/meshfoss.png"
-ln -sf meshfoss.png "$APPDIR/.DirIcon"
+cp "$DIR/linux/src/main/resources/icon.png" "$APPDIR/mesh-dtop.png"
+ln -sf mesh-dtop.png "$APPDIR/.DirIcon"
 
 cat > "$APPDIR/AppRun" <<'EOF'
 #!/bin/sh
 APPDIR="$(dirname "$(readlink -f "$0")")"
 # AppImage монтируется read-only, поэтому данные — в пользовательском каталоге.
-export MESHFOSS_HOME="${MESHFOSS_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/meshfoss}"
-mkdir -p "$MESHFOSS_HOME"
-exec "$APPDIR/bin/meshfoss" "$@"
+export MESH_DTOP_HOME="${MESH_DTOP_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/meshfoss}"
+mkdir -p "$MESH_DTOP_HOME"
+exec "$APPDIR/bin/mesh-dtop" "$@"
 EOF
 chmod +x "$APPDIR/AppRun"
 
-cat > "$APPDIR/meshfoss.desktop" <<'EOF'
+cat > "$APPDIR/mesh-dtop.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=MESHFOSS
+Name=mesh-dtop
 Comment=Свободный клиент МЭШ для Linux
-Exec=meshfoss
-Icon=meshfoss
+Exec=mesh-dtop
+Icon=mesh-dtop
 Categories=Education;
 Terminal=false
 EOF

@@ -46,7 +46,7 @@ private suspend fun loadImage(url: String): ImageBitmap? {
         runCatching {
             val request = Request.Builder()
                 .url(url)
-                .header("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) MESHFOSS")
+                .header("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) mesh-dtop")
                 .build()
             imageClient.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) return@use null

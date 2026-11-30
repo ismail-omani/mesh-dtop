@@ -27,10 +27,10 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Deb, TargetFormat.Rpm)
-            packageName = "meshfoss"
-            packageVersion = "2.7.2"
-            description = "MESHFOSS — свободный клиент МЭШ для Linux"
-            vendor = "MESHFOSS Contributors"
+            packageName = "mesh-dtop"
+            packageVersion = "1.0.0"
+            description = "mesh-dtop — свободный клиент МЭШ для Linux"
+            vendor = "mesh-dtop Contributors"
 
             linux {
                 iconFile.set(project.file("src/main/resources/icon.png"))
