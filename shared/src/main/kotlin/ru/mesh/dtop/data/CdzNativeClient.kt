@@ -66,7 +66,7 @@ class CdzNativeClient(
 
     private var accessToken: String = token.orEmpty()
     private val jar = LinkedHashMap(cookies)
-    private val boundary = "----meshfosscdz" + System.currentTimeMillis().toString(16)
+    private val boundary = "----meshdtopcdz" + System.currentTimeMillis().toString(16)
 
     @Volatile
     private var challengeId: String = ""

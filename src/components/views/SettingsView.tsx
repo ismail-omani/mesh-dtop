@@ -290,7 +290,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </LiquidGlassSurface>
       </div>
 
-      {/* 11 MESHFOSS Themes */}
+      {/* 11 mesh-dtop Themes */}
       <LiquidGlassSurface
         as="section"
         ariaLabel={tr.themePalette}

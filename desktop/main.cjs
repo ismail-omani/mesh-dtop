@@ -12,7 +12,7 @@ const path = require('path');
 const fs = require('fs');
 
 const MESH_BASE_URL = 'https://school.mos.ru';
-const DEV_SERVER_URL = process.env.MESHFOSS_DEV_URL || null;
+const DEV_SERVER_URL = process.env.MESH_DTOP_DEV_URL || null;
 
 let mainWindow = null;
 let tray = null;

@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
-contextBridge.exposeInMainWorld('meshfossDesktop', {
+contextBridge.exposeInMainWorld('meshDtopDesktop', {
   getInfo: () => ipcRenderer.invoke('desktop:info'),
   windowControl: (action) => ipcRenderer.invoke('window:control', action),
   meshRequest: (payload) => ipcRenderer.invoke('mesh:request', payload),

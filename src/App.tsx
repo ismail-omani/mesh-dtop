@@ -56,7 +56,7 @@ import {
   type MeshAccount,
 } from './data/meshSeedData';
 
-const STORAGE_KEY = 'meshfoss_desktop_state_v25';
+const STORAGE_KEY = 'mesh_dtop_desktop_state_v25';
 
 function loadSavedState<T>(key: string, fallback: T): T {
   try {
@@ -244,7 +244,7 @@ export default function App() {
               </div>
               <div className="min-w-0">
                 <span className={`block font-display text-base font-extrabold tracking-tight ${textPrimary}`}>
-                  MESHFOSS
+                  mesh-dtop
                 </span>
                 <span className={`block truncate text-xs ${textMuted}`}>
                   school.mos.ru
@@ -516,7 +516,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* Mobile Liquid Glass "More" Sheet (matches MESHFOSS Android "Ещё") */}
+      {/* Mobile Liquid Glass "More" Sheet (matches mesh-dtop Android "Ещё") */}
       {moreSheetOpen && (
         <div
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-3 backdrop-blur-sm lg:hidden"

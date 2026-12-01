@@ -22,7 +22,7 @@ import java.io.File
 object LinuxAnalytics {
     private const val ENDPOINT = "https://analytics.4mes.dpdns.org/"
     private const val KEY_ENV = "MESH_DTOP_ANALYTICS_KEY"
-    private const val KEY_ENV_LEGACY = "MESHFOSS_ANALYTICS_KEY"
+    private const val KEY_ENV_LEGACY = "MESH_DTOP_ANALYTICS_KEY"
     private const val KEY_PROPERTY = "mesh-dtop.analytics.key"
 
     @Volatile

@@ -21,7 +21,7 @@ const val MESH_DTOP_VERSION = "1.0.1"
  * Пути Linux-клиента.
  *
  * Всё лежит в папке приложения (portable-режим):
- * 1. `MESHFOSS_HOME` или `-Dmeshfoss.home` — если заданы явно;
+ * 1. `MESH_DTOP_HOME` или `-Dmesh-dtop.home` — если заданы явно;
  * 2. иначе — корень проекта (папка с `settings.gradle.kts`) либо текущая
  *    рабочая папка;
  * 3. если папка недоступна для записи (например, deb установлен в `/opt`),
@@ -50,7 +50,7 @@ object LinuxPaths {
 
     /** Явный домен: env → системное свойство → корень проекта → рабочая папка. */
     private fun resolveHome(): Path {
-        val explicit = System.getenv("MESHFOSS_HOME")?.takeIf { it.isNotBlank() }
+        val explicit = System.getenv("MESH_DTOP_HOME")?.takeIf { it.isNotBlank() }
             ?: System.getProperty("mesh-dtop.home")?.takeIf { it.isNotBlank() }
         if (explicit != null) return Paths.get(explicit).toAbsolutePath().normalize()
 

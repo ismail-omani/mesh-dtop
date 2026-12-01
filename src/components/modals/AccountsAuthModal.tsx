@@ -71,8 +71,8 @@ export const AccountsAuthModal: React.FC<AccountsAuthModalProps> = ({
   };
 
   const handleElectronPick = async () => {
-    const bridge = (window as unknown as { meshfossDesktop?: { pickCookieFile: () => Promise<string | null> } })
-      .meshfossDesktop;
+    const bridge = (window as unknown as { meshDtopDesktop?: { pickCookieFile: () => Promise<string | null> } })
+      .meshDtopDesktop;
     if (!bridge?.pickCookieFile) return;
     const content = await bridge.pickCookieFile();
     if (content) {
@@ -96,11 +96,11 @@ export const AccountsAuthModal: React.FC<AccountsAuthModalProps> = ({
     try {
       const bridge = (
         window as unknown as {
-          meshfossDesktop?: {
+          meshDtopDesktop?: {
             meshRequest: (payload: Record<string, unknown>) => Promise<{ ok: boolean; status: number; data?: unknown; error?: string }>;
           };
         }
-      ).meshfossDesktop;
+      ).meshDtopDesktop;
 
       const requestPayload = {
         endpoint: '/api/family/web/v1/profile',
