@@ -484,6 +484,7 @@ fun HomeworksScreen(client: MeshClient, store: LinuxSessionStore) {
     var openHomework by remember { mutableStateOf<JSONObject?>(null) }
     var busyId by remember { mutableStateOf<String?>(null) }
     var actionError by remember { mutableStateOf<String?>(null) }
+    var schoolDayOver by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(from, to, reload) {
@@ -491,6 +492,18 @@ fun HomeworksScreen(client: MeshClient, store: LinuxSessionStore) {
         error = null
         try {
             items = withContext(Dispatchers.IO) { client.getHomeworks(store.studentId, from, to) }
+            // Конец уроков сегодня: после него ДЗ за сегодня и прошлые дни скрываем.
+            schoolDayOver = withContext(Dispatchers.IO) {
+                runCatching {
+                    val lessons = client.getSchedule(store.studentId, MeshCore.today()).objects()
+                    val lastEnd = lessons.map { it.str("end") }
+                        .filter { it.isNotBlank() }
+                        .maxOrNull()
+                    val now = java.text.SimpleDateFormat("HH:mm", java.util.Locale.US)
+                        .format(java.util.Date())
+                    lastEnd == null || now > lastEnd
+                }.getOrDefault(false)
+            }
         } catch (e: Exception) {
             error = e.message ?: "Не удалось загрузить домашние задания"
         } finally {
@@ -514,10 +527,14 @@ fun HomeworksScreen(client: MeshClient, store: LinuxSessionStore) {
     }
 
     // ДЗ сгруппированы по дню сдачи: понедельник…пятница, затем следующая неделя.
-    val groups = remember(items) {
+    // Если уроки сегодня уже закончились, сегодняшний и прошлые дни не показываем.
+    val filterActive = from <= MeshCore.today() && to >= MeshCore.today()
+    val groups = remember(items, schoolDayOver, filterActive) {
+        val startDay = if (schoolDayOver) MeshCore.addDays(MeshCore.today(), 1) else MeshCore.today()
         items
             .groupBy { it.str("dueDate").take(10) }
             .toList()
+            .filter { !filterActive || it.first.isBlank() || it.first >= startDay }
             .sortedWith(compareBy({ it.first.isBlank() }, { it.first }))
     }
 
