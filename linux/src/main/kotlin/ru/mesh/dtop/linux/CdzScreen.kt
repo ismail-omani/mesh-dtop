@@ -526,8 +526,11 @@ private fun CdzAnswerEditor(
 ) {
     val type = answerType(task.answer).ifBlank { task.type }
     when {
-        type == "answer/choice" || type == "answer/multiple" ->
-            ChoiceAnswer(task, answer, onChange, multiple = type == "answer/multiple")
+        // answer/single — одиночный выбор, answer/multiple — множественный.
+        type in setOf("answer/choice", "answer/single") ->
+            ChoiceAnswer(task, answer, onChange, multiple = false)
+        type == "answer/multiple" ->
+            ChoiceAnswer(task, answer, onChange, multiple = true)
 
         type in setOf(
             "answer/string", "answer/string/multiple", "answer/free",

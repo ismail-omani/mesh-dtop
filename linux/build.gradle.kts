@@ -28,7 +28,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "mesh-dtop"
-            packageVersion = "1.0.1"
+            packageVersion = "1.0.2"
             description = "mesh-dtop — свободный клиент МЭШ для Linux"
             vendor = "mesh-dtop Contributors"
 
