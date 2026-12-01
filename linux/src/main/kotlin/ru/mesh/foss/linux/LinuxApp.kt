@@ -257,11 +257,13 @@ fun MainShell(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(store.studentName ?: "mesh-dtop", style = MaterialTheme.typography.titleLarge)
-            Text(
-                store.parentName ?: if (preview) "Предпросмотр" else "",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (preview) {
+                Text(
+                    "Предпросмотр",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             Spacer(Modifier.height(12.dp))
             items.forEach { (key, label) ->
                 NavButton(label, tab == key) { tab = key }

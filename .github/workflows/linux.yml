@@ -103,7 +103,7 @@ jobs:
           exit 1
       - name: Обновить AppImage и deb в стабильном релизе
         # При каждом обновлении кода в main собираем пакеты заново и заменяем
-        # их в стабильном релизе v1.0.0 — он всегда содержит свежую сборку.
+        # их в релизе текущей версии (v<packageVersion>).
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -111,10 +111,11 @@ jobs:
           set -eu
           DEB="$(ls linux/build/compose/binaries/main/deb/*.deb | head -n 1)"
           IMAGE="$(ls dist/mesh-dtop-*.AppImage | head -n 1)"
-          if ! gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release create v1.0.0 \
-              --title "mesh-dtop 1.0.0" \
+          TAG="v$(grep -oP 'packageVersion\s*=\s*"\K[^"]+' linux/build.gradle.kts)"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "mesh-dtop ${TAG#v}" \
               --notes "Стабильный релиз mesh-dtop. Обновляется при каждом push в main." \
               --target main
           fi
-          gh release upload v1.0.0 "$DEB" "$IMAGE" --clobber
+          gh release upload "$TAG" "$DEB" "$IMAGE" --clobber
