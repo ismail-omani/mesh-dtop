@@ -74,7 +74,7 @@ jobs:
       - name: Артефакт
         uses: actions/upload-artifact@v4
         with:
-          name: meshfoss-linux
+          name: mesh-dtop-linux
           path: |
             linux/build/compose/binaries/main/deb/*.deb
             linux/build/compose/binaries/main/app/**

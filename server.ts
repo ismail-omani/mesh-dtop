@@ -23,7 +23,7 @@ async function startServer() {
   app.use(express.json({ limit: '2mb' }));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, app: 'MESHFOSS Desktop', version: '2.5.0' });
+    res.json({ ok: true, app: 'mesh-dtop Desktop', version: '2.5.0' });
   });
 
   // Server-side proxy to school.mos.ru for live МЭШ authentication & diary sync without browser CORS issues
@@ -51,7 +51,7 @@ async function startServer() {
       'Profile-Type': 'student',
       'X-Mes-RoleId': '1',
       'X-Mes-Subsystem': 'familyweb',
-      'User-Agent': 'MESHFOSS-Desktop/2.5.0',
+      'User-Agent': 'mesh-dtop-Desktop/2.5.0',
     };
 
     if (typeof token === 'string' && token.trim().length > 0) {

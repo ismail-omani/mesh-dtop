@@ -37,7 +37,7 @@ Android-обёртки (`cdzNativeFromSession`, `SessionStore`) остаются
 ## Запуск одной командой
 
 ```bash
-./meshfoss
+./mesh-dtop
 ```
 
 Скрипт сам подставляет `ANDROID_HOME` (если SDK в `~/Android/Sdk`) и
@@ -49,7 +49,7 @@ Android-обёртки (`cdzNativeFromSession`, `SessionStore`) остаются
 # тесты общей логики
 ./gradlew :shared:test
 
-# то же, что ./meshfoss, но напрямую
+# то же, что ./mesh-dtop, но напрямую
 ./gradlew :linux:run
 
 # deb-пакет
@@ -76,7 +76,7 @@ CI: `.github/workflows/linux.yml` — тесты `:shared`, дистрибути
 (`appimagetool` скачивается в `dist/tools/`). Java на машине не нужна.
 
 AppImage монтируется read-only, поэтому `AppRun` складывает данные в
-`$XDG_DATA_HOME/meshfoss` (обычно `~/.local/share/meshfoss`), а не в папку
+`$XDG_DATA_HOME/mesh-dtop` (обычно `~/.local/share/mesh-dtop`), а не в папку
 проекта. Каталог можно переопределить через `MESH_DTOP_HOME`.
 
 Если в системе нет FUSE — запуск с флагом `--appimage-extract-and-run`.
@@ -108,10 +108,10 @@ AppImage монтируется read-only, поэтому `AppRun` склады�
 1. `MESH_DTOP_HOME` (env) или `-Dmesh-dtop.home`;
 2. корень проекта (папка с `settings.gradle.kts`) либо текущая папка;
 3. если папка недоступна для записи (deb в `/opt`) —
-   `$XDG_DATA_HOME/meshfoss`.
+   `$XDG_DATA_HOME/mesh-dtop`.
 
-При первом запуске старые файлы из `~/.local/share/meshfoss` и
-`~/.config/meshfoss` переносятся в папку приложения и удаляются оттуда,
+При первом запуске старые файлы из `~/.local/share/mesh-dtop` и
+`~/.config/mesh-dtop` переносятся в папку приложения и удаляются оттуда,
 поэтому заново входить не нужно.
 
 Мультиаккаунт: у каждого аккаунта отдельный файл сессии, свои токены и cookie.

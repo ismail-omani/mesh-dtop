@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MESHFOSS</string>
+    <string name="app_name">mesh-dtop</string>
     <string name="login_title">Вход в МЭШ</string>
 
     <string name="notif_channel_name">Обновление данных МЭШ</string>
@@ -10,9 +10,9 @@
     <string name="notif_error_title">Нужен повторный вход в МЭШ</string>
     <string name="notif_error_text">Токен не удалось обновить — откройте приложение и войдите заново.</string>
     <string name="widget_description">Уроки, расписание и домашние задания МЭШ</string>
-    <string name="widget_status_name">MESHFOSS — урок сейчас</string>
-    <string name="widget_schedule_name">MESHFOSS — расписание</string>
-    <string name="widget_homework_name">MESHFOSS — домашние задания</string>
+    <string name="widget_status_name">mesh-dtop — урок сейчас</string>
+    <string name="widget_schedule_name">mesh-dtop — расписание</string>
+    <string name="widget_homework_name">mesh-dtop — домашние задания</string>
     <string name="cdz_native_status">Решено и сохранено: %1$d из %2$d</string>
     <string name="cdz_native_save">Сохранить</string>
     <string name="cdz_native_finish">Завершить</string>

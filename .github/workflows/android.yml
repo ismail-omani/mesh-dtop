@@ -183,7 +183,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: MESHFOSS ${{ steps.version.outputs.version_name }}
+          name: mesh-dtop ${{ steps.version.outputs.version_name }}
           prerelease: false
           body: |
             Автоматическая подписанная release-сборка.
@@ -209,7 +209,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --prerelease \
-            --title "MESHFOSS Nightly ${VERSION_NAME}" \
+            --title "mesh-dtop Nightly ${VERSION_NAME}" \
             --notes "Ночная сборка из main. Скользящий prerelease: авто-обновления из него нет, ставится при ручной проверке на канале «Пререлизы».
 
           - versionCode: \`${VERSION_CODE}\`

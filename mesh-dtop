@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Запуск Linux-клиента MESHFOSS одной командой: ./meshfoss
+# Запуск Linux-клиента mesh-dtop одной командой: ./mesh-dtop
 #
 # Все данные (сессия, настройки, журнал) лежат в этой же папке:
 #   session.json, accounts.json, settings.json, mesh.log

@@ -1,6 +1,6 @@
 name: Desktop (Windows, Linux, macOS)
 
-# Cross-platform Electron desktop builds for MESHFOSS:
+# Cross-platform Electron desktop builds for mesh-dtop:
 #   - tag v*      -> stable GitHub Release with Win / macOS / Linux installers
 #   - push main   -> rolling `desktop-nightly` prerelease
 #   - PR / branch -> compile, test, package & upload workflow artifacts
@@ -190,7 +190,7 @@ jobs:
       - name: Upload installer artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: meshfoss-desktop-${{ matrix.platform }}-${{ steps.version.outputs.version }}
+          name: mesh-dtop-desktop-${{ matrix.platform }}-${{ steps.version.outputs.version }}
           path: ${{ matrix.artifact_glob }}
           if-no-files-found: error
           retention-days: 14
@@ -211,7 +211,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: MESHFOSS ${{ github.ref_name }}
+          name: mesh-dtop ${{ github.ref_name }}
           prerelease: false
           files: release-artifacts/*
           fail_on_unmatched_files: true
@@ -230,7 +230,7 @@ jobs:
         with:
           tag_name: desktop-nightly
           target_commitish: ${{ github.sha }}
-          name: MESHFOSS Desktop Nightly (${{ github.run_number }})
+          name: mesh-dtop Desktop Nightly (${{ github.run_number }})
           prerelease: true
           files: release-artifacts/*
           fail_on_unmatched_files: true

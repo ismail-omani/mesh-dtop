@@ -38,7 +38,7 @@ val hasEnvironmentSigning = listOf(
 ).all { !it.isNullOrBlank() }
 
 android {
-    namespace = "ru.mesh.foss"
+    namespace = "ru.mesh.dtop"
     // Compose 1.13 требует compileSdk 37.1 (minor API), поэтому используем
     // block-форму: она разрешается в platforms;android-37.1, а не android-37.0.
     compileSdk {
@@ -48,7 +48,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "ru.mesh.foss"
+        applicationId = "ru.mesh.dtop"
         minSdk = 24
         targetSdk = 37
         versionCode = buildVersionCode

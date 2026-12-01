@@ -1,7 +1,7 @@
-# API-контракт МЭШ в MESHFOSS
+# API-контракт МЭШ в mesh-dtop
 
-Все запросы идут на `https://school.mos.ru/`. Клиент — `ru.mesh.foss.data.MeshClient`,
-Retrofit-контракт — `ru.mesh.foss.data.api.MeshApiService`.
+Все запросы идут на `https://school.mos.ru/`. Клиент — `ru.mesh.dtop.data.MeshClient`,
+Retrofit-контракт — `ru.mesh.dtop.data.api.MeshApiService`.
 
 ## Заголовки
 
@@ -109,7 +109,7 @@ DTO — `VisitDurationsResponse`:
 }
 ```
 
-Оба DTO лежат в `ru.mesh.foss.data.model.AttendanceModels`. Поля, которых нет в
+Оба DTO лежат в `ru.mesh.dtop.data.model.AttendanceModels`. Поля, которых нет в
 ответе, остаются `null`/пустыми списками; экран не падает.
 
 ## Москвёнок и QR-вход

@@ -3,7 +3,7 @@
 #
 # Делает дистрибутив с bundled JRE (:linux:createDistributable), раскладывает
 # AppDir и упаковывает его appimagetool'ом. Результат:
-#   dist/MESHFOSS-<version>-x86_64.AppImage
+#   dist/mesh-dtop-<version>-x86_64.AppImage
 #
 # appimagetool скачивается один раз в dist/tools/ (можно переопределить
 # переменной APPIMAGETOOL). FUSE не нужен: используется --appimage-extract-and-run.
@@ -40,7 +40,7 @@ cat > "$APPDIR/AppRun" <<'EOF'
 #!/bin/sh
 APPDIR="$(dirname "$(readlink -f "$0")")"
 # AppImage монтируется read-only, поэтому данные — в пользовательском каталоге.
-export MESH_DTOP_HOME="${MESH_DTOP_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/meshfoss}"
+export MESH_DTOP_HOME="${MESH_DTOP_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/mesh-dtop}"
 mkdir -p "$MESH_DTOP_HOME"
 exec "$APPDIR/bin/mesh-dtop" "$@"
 EOF

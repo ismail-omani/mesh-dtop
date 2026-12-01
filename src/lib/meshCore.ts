@@ -1,8 +1,8 @@
 /**
- * Pure MESHFOSS core domain logic ported directly from:
- *  - ru.mesh.foss.core.MeshCore
- *  - ru.mesh.foss.app.NavTabs
- *  - ru.mesh.foss.ui.AppTheme
+ * Pure mesh-dtop core domain logic ported directly from:
+ *  - ru.mesh.dtop.core.MeshCore
+ *  - ru.mesh.dtop.app.NavTabs
+ *  - ru.mesh.dtop.ui.AppTheme
  *
  * Kept UI-free for deterministic node:test verification.
  */
@@ -177,7 +177,7 @@ export const DEFAULT_MORE_TABS: NavTabKey[] = ['attendance', 'moskvenok', 'food'
 export const MAX_BOTTOM_TABS = 4;
 
 /**
- * Ported from NavTabs.sanitize in MESHFOSS Android:
+ * Ported from NavTabs.sanitize in mesh-dtop Android:
  * removes unknown/duplicate keys, caps bottom dock at 4 items, puts remaining tabs in `more`.
  */
 export function sanitizeNavLayout(bottom: NavTabKey[], more: NavTabKey[]): NavLayout {

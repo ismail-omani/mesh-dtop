@@ -23,7 +23,7 @@ dependencies {
 
 compose.desktop {
     application {
-        mainClass = "ru.mesh.foss.linux.MainKt"
+        mainClass = "ru.mesh.dtop.linux.MainKt"
 
         nativeDistributions {
             targetFormats(TargetFormat.Deb, TargetFormat.Rpm)

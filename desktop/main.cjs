@@ -1,5 +1,5 @@
 /**
- * MESHFOSS Desktop — Electron Main Process (Windows / macOS / Linux)
+ * mesh-dtop Desktop — Electron Main Process (Windows / macOS / Linux)
  *
  * Provides native OS window vibrancy (macOS Tahoe under-window vibrancy,
  * Windows 11 Acrylic backdrop, Linux translucent compositor), CORS-free
@@ -18,7 +18,7 @@ let mainWindow = null;
 let tray = null;
 
 function getSessionFilePath() {
-  return path.join(app.getPath('userData'), 'meshfoss-session.enc');
+  return path.join(app.getPath('userData'), 'mesh-dtop-session.enc');
 }
 
 function createMainWindow() {
@@ -30,7 +30,7 @@ function createMainWindow() {
     height: 860,
     minWidth: 960,
     minHeight: 640,
-    title: 'MESHFOSS',
+    title: 'mesh-dtop',
     backgroundColor: isMac ? '#00000000' : '#0B0F1A',
     show: false,
     frame: !isWin,
@@ -77,10 +77,10 @@ function createTray() {
     const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0A84FF"/><path d="M8 22V10h3.2l4.8 7.5L20.8 10H24v12h-3v-7.4l-4.2 6.4h-1.6L11 14.6V22H8z" fill="#fff"/></svg>`;
     const icon = nativeImage.createFromDataURL(`data:image/svg+xml;base64,${Buffer.from(iconSvg).toString('base64')}`);
     tray = new Tray(icon.resize({ width: 18, height: 18 }));
-    tray.setToolTip('MESHFOSS — МЭШ Desktop');
+    tray.setToolTip('mesh-dtop — МЭШ Desktop');
     tray.setContextMenu(
       Menu.buildFromTemplate([
-        { label: 'Открыть MESHFOSS', click: () => mainWindow?.show() },
+        { label: 'Открыть mesh-dtop', click: () => mainWindow?.show() },
         { type: 'separator' },
         { label: 'Выход', click: () => app.quit() },
       ])
@@ -130,7 +130,7 @@ ipcMain.handle('mesh:request', async (_event, payload) => {
     'Profile-Type': 'student',
     'X-Mes-RoleId': '1',
     'X-Mes-Subsystem': 'familyweb',
-    'User-Agent': `MESHFOSS-Desktop/${app.getVersion()} (${process.platform})`,
+    'User-Agent': `mesh-dtop-Desktop/${app.getVersion()} (${process.platform})`,
   };
   if (token) {
     headers.Authorization = `Bearer ${token}`;

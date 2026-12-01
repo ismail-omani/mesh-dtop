@@ -1,6 +1,6 @@
-appId: ru.mesh.foss.desktop
-productName: MESHFOSS
-copyright: Copyright © 2026 MESHFOSS Contributors (GPL-3.0)
+appId: ru.mesh.dtop.desktop
+productName: mesh-dtop
+copyright: Copyright © 2026 mesh-dtop Contributors (GPL-3.0)
 asar: true
 compression: maximum
 
@@ -27,7 +27,7 @@ mac:
   hardenedRuntime: true
   gatekeeperAssess: false
   darkModeSupport: true
-  artifactName: MESHFOSS-${version}-mac-${arch}.${ext}
+  artifactName: mesh-dtop-${version}-mac-${arch}.${ext}
 
 dmg:
   backgroundColor: "#0B0F1A"
@@ -41,18 +41,18 @@ win:
       arch: [x64, arm64]
     - target: portable
       arch: [x64]
-  artifactName: MESHFOSS-${version}-win-${arch}.${ext}
+  artifactName: mesh-dtop-${version}-win-${arch}.${ext}
 
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: MESHFOSS
+  shortcutName: mesh-dtop
 
 linux:
   category: Education
-  maintainer: MESHFOSS Contributors <dev@meshfoss.org>
+  maintainer: mesh-dtop Contributors <dev@mesh-dtop.org>
   synopsis: Free GPLv3 client for МЭШ (school.mos.ru) with Liquid Glass UI
   target:
     - target: AppImage
@@ -61,10 +61,10 @@ linux:
       arch: [x64, arm64]
     - target: rpm
       arch: [x64]
-  artifactName: MESHFOSS-${version}-linux-${arch}.${ext}
+  artifactName: mesh-dtop-${version}-linux-${arch}.${ext}
 
 publish:
   provider: github
   owner: fourtexec
-  repo: meshfoss
+  repo: mesh-dtop
   releaseType: release

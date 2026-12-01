@@ -1,4 +1,4 @@
-# Архитектура MESHFOSS 2.5
+# Архитектура mesh-dtop 2.5
 
 Документ описывает фактическое устройство приложения после перехода на
 package-by-feature. Правило простое: **новая функциональность живёт в своём
@@ -18,7 +18,7 @@ redirect/cookie/OAuth, streaming/Range и скачивания файлов; `Ht
 ## Слои и пакеты
 
 ```text
-ru.mesh.foss
+ru.mesh.dtop
 ├── app          MainActivity, Application, WorkManager-воркер
 ├── core         Words, UiLanguage, MeshCore (чистые правила и разбор МЭШ)
 │   └── analytics  события, санитайзер, JSON Lines, время
