@@ -558,7 +558,8 @@ private fun ChoiceAnswer(
 ) {
     val options = remember(task.id) { parseOptions(task.answer) }
     val selected = selectedOptionIds(answer)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    // Варианты ответа — в столбик, по одному на строку.
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEach { option ->
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (option.imageUrl.isNotBlank()) {

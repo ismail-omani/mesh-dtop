@@ -15,7 +15,7 @@ import java.nio.file.attribute.PosixFilePermission
 import java.util.UUID
 
 /** Версия клиента. Дублируется в build.gradle.kts nativeDistributions. */
-const val MESH_DTOP_VERSION = "1.0.2"
+const val MESH_DTOP_VERSION = "1.0.2.1"
 
 /**
  * Пути Linux-клиента.
