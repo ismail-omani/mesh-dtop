@@ -96,11 +96,7 @@ fun UpdatePanel() {
             }
 
             checked && failure == null -> Text(
-                if (channel == ReleaseFeed.CHANNEL_BRANCH) {
-                    "Сборок ветки linux в релизах пока нет."
-                } else {
-                    "Обновлений нет — установлена последняя версия канала."
-                },
+                "Приложение обновлено — установлена последняя версия.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

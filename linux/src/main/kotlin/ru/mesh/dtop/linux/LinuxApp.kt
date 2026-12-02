@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,6 +36,8 @@ import org.json.JSONObject
 import ru.mesh.dtop.core.MeshCore
 import ru.mesh.dtop.core.Words
 import ru.mesh.dtop.data.MeshClient
+import ru.mesh.dtop.data.update.GitHubRelease
+import ru.mesh.dtop.data.update.ReleaseFeed
 import ru.mesh.dtop.data.PreviewMockInterceptor
 
 @Composable
@@ -243,6 +247,36 @@ fun MainShell(
         "profile" to Words.Profile.text,
         "settings" to Words.Settings.text,
     )
+
+    // При запуске проверяем обновления канала main и показываем окно,
+    // если версия релиза новее установленной (окно можно закрыть).
+    var update by remember { mutableStateOf<GitHubRelease?>(null) }
+    LaunchedEffect(Unit) {
+        update = withContext(Dispatchers.IO) {
+            ReleaseFeed.latest(MESH_DTOP_VERSION, ReleaseFeed.CHANNEL_BRANCH)
+        }
+    }
+    update?.let { found ->
+        AlertDialog(
+            onDismissRequest = { update = null },
+            title = { Text("Доступно обновление ${found.tagName}") },
+            text = {
+                Text(
+                    found.name?.takeIf { it.isNotBlank() }
+                        ?: "Вышла новая версия mesh-dtop. Скачать можно со страницы релиза."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    found.htmlUrl?.let(::openExternal)
+                    update = null
+                }) { Text("Скачать") }
+            },
+            dismissButton = {
+                TextButton(onClick = { update = null }) { Text("Позже") }
+            },
+        )
+    }
 
     // Отладочная навигация для скриншотов: MESH_DTOP_TAB=marks.
     var tab by remember {

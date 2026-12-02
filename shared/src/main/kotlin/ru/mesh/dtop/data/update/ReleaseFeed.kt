@@ -97,9 +97,11 @@ object ReleaseFeed {
         runCatching {
             val list = kotlinx.coroutines.runBlocking { api.releases() }
             if (channel == CHANNEL_BRANCH) {
-                // Для ветки отдаём самый свежий релиз с target_commitish=main
-                // (стабильные теги v*), а не semver-номер установленной версии.
-                return@runCatching latestBranch(list)
+                val candidate = latestBranch(list) ?: return@runCatching null
+                // Канал main: если версия релиза совпадает с установленной или
+                // старше, обновления нет — показываем «приложение обновлено».
+                val tag = candidate.tagName?.trim().orEmpty()
+                return@runCatching candidate.takeIf { compare(tag, installed) > 0 }
             }
             list.asSequence()
                 .filter { !it.draft }
