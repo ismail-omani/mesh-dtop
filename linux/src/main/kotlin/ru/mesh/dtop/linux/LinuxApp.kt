@@ -25,12 +25,14 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import ru.mesh.dtop.core.MeshCore
@@ -251,6 +253,9 @@ fun MainShell(
     // При запуске проверяем обновления канала main и показываем окно,
     // если версия релиза новее установленной (окно можно закрыть).
     var update by remember { mutableStateOf<GitHubRelease?>(null) }
+    var updating by remember { mutableStateOf(false) }
+    var updateError by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
     LaunchedEffect(Unit) {
         update = withContext(Dispatchers.IO) {
             ReleaseFeed.latest(MESH_DTOP_VERSION, ReleaseFeed.CHANNEL_BRANCH)
@@ -267,10 +272,24 @@ fun MainShell(
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
-                    found.htmlUrl?.let(::openExternal)
-                    update = null
-                }) { Text("Скачать") }
+                TextButton(
+                    onClick = {
+                        scope.launch {
+                            updating = true
+                            updateError = null
+                            try {
+                                val file = SelfUpdate.install(found)
+                                SelfUpdate.relaunch(file)
+                            } catch (e: Exception) {
+                                updateError = e.message ?: "Не удалось обновить"
+                                updating = false
+                                found.htmlUrl?.let(::openExternal)
+                                update = null
+                            }
+                        }
+                    },
+                    enabled = !updating,
+                ) { Text(if (updating) "Обновляю…" else "Обновить") }
             },
             dismissButton = {
                 TextButton(onClick = { update = null }) { Text("Позже") }

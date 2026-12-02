@@ -15,6 +15,13 @@ data class GitHubRelease(
     @SerializedName("draft") val draft: Boolean = false,
     @SerializedName("target_commitish") val targetCommitish: String? = null,
     @SerializedName("published_at") val publishedAt: String? = null,
+    @SerializedName("assets") val assets: List<GitHubAsset> = emptyList(),
+)
+
+/** Вложение релиза: AppImage, deb и другие файлы. */
+data class GitHubAsset(
+    @SerializedName("name") val name: String? = null,
+    @SerializedName("browser_download_url") val browserDownloadUrl: String? = null,
 )
 
 interface ReleaseApiService {

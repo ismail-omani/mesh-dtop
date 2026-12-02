@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,6 +38,8 @@ fun UpdatePanel() {
     var checked by remember { mutableStateOf(false) }
     var release by remember { mutableStateOf<GitHubRelease?>(null) }
     var failure by remember { mutableStateOf<String?>(null) }
+    var updating by remember { mutableStateOf(false) }
+    var updateError by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
 
     fun check() {
@@ -90,8 +93,29 @@ fun UpdatePanel() {
                         Text("Опубликовано: ${it.take(10)}", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-                Button(onClick = { found.htmlUrl?.let(::openExternal) }) {
-                    Text("Открыть страницу релиза")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                updating = true
+                                updateError = null
+                                try {
+                                    val file = SelfUpdate.install(found)
+                                    SelfUpdate.relaunch(file)
+                                } catch (e: Exception) {
+                                    updateError = e.message ?: "Не удалось обновить"
+                                    updating = false
+                                }
+                            }
+                        },
+                        enabled = !updating,
+                    ) { Text(if (updating) "Обновляю…" else "Обновить") }
+                    OutlinedButton(onClick = { found.htmlUrl?.let(::openExternal) }) {
+                        Text("Страница релиза")
+                    }
+                }
+                updateError?.let {
+                    Text(it, color = MaterialTheme.colorScheme.error)
                 }
             }
 
