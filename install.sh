@@ -41,11 +41,12 @@ log "Запрашиваю последний релиз $REPO…"
 URL="$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" | python3 -c '
 import json, sys
 data = json.load(sys.stdin)
-for asset in data.get("assets", []):
-    name = asset.get("name", "")
-    if name.endswith(".AppImage"):
-        print(asset["browser_download_url"])
-        break
+version = data.get("tag_name", "").lstrip("v")
+assets = [a for a in data.get("assets", []) if a.get("name", "").endswith(".AppImage")]
+# Сначала AppImage версии самого релиза, иначе — самый свежий по дате.
+exact = [a for a in assets if version and version in a["name"]]
+chosen = exact[0] if exact else sorted(assets, key=lambda a: a.get("updated_at", ""))[-1]
+print(chosen["browser_download_url"])
 ')"
 [ -n "$URL" ] || fail "не удалось найти AppImage в последнем релизе"
 log "Скачиваю: $URL"

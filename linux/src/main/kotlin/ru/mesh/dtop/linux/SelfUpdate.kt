@@ -16,9 +16,13 @@ import java.io.File
 object SelfUpdate {
     private val http = OkHttpClient.Builder().followRedirects(true).build()
 
-    /** AppImage из вложений релиза, если он там есть. */
-    fun assetOf(release: GitHubRelease) =
-        release.assets.firstOrNull { it.name?.endsWith(".AppImage") == true }
+    /** AppImage из вложений релиза: сначала версии самого релиза, иначе первый. */
+    fun assetOf(release: GitHubRelease): ru.mesh.dtop.data.update.GitHubAsset? {
+        val images = release.assets.filter { it.name?.endsWith(".AppImage") == true }
+        val version = release.tagName?.removePrefix("v").orEmpty()
+        return images.firstOrNull { version.isNotBlank() && it.name?.contains(version) == true }
+            ?: images.firstOrNull()
+    }
 
     /** Скачивает AppImage релиза и устанавливает его. Возвращает файл установки. */
     suspend fun install(release: GitHubRelease): File = withContext(Dispatchers.IO) {
